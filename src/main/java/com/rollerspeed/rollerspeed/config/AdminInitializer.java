@@ -21,14 +21,15 @@ public class AdminInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         try {
-            Dotenv dotenv = Dotenv.load(); // ✅ Cargar .env
+            // Lee el archivo .env si existe; si no, usa las variables de entorno del sistema
+            Dotenv dotenv = Dotenv.configure().ignoreIfMissing().systemProperties().load();
 
             String email = dotenv.get("ADMIN_EMAIL");
             String nombre = dotenv.get("ADMIN_NOMBRE");
             String password = dotenv.get("ADMIN_PASSWORD");
             String telefono = dotenv.get("ADMIN_TELEFONO");
 
-            if (email == null || email.isBlank()) {
+            if (email == null || email.isBlank() || password == null || password.isBlank()) {
                 System.out.println("❌ ADMIN_EMAIL no definido");
                 return;
             }
